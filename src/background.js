@@ -107,7 +107,7 @@ async function openTabs() {
 
       while (links.length) {
         const link = links.shift();
-        const newTab = await openTab(link, lastTab); // eslint-disable-line no-await-in-loop
+        const newTab = await openTab(link, lastTab, options.openAtEnd); // eslint-disable-line no-await-in-loop
         if (!newTab) {
           continue;
         }
@@ -138,7 +138,8 @@ async function getOptions() {
     Object.keys(options).forEach(key => {
       switch (key) {
         case "removeContextMenu":
-          options[key] = parseBool(options[key], DEFAULTS.removeContextMenu);
+        case "openAtEnd":
+          options[key] = parseBool(options[key], DEFAULTS[key]);
           break;
         default:
           options[key] = parseInt(options[key], 10);
@@ -150,13 +151,14 @@ async function getOptions() {
   }
 }
 
-async function openTab(url, lastTab) {
+async function openTab(url, lastTab, openAtEnd = false) {
   try {
     lastTab = (await getTab(lastTab.id)) || lastTab;
 
     return await browser.tabs.create({
       windowId: lastTab.windowId,
-      index: (lastTab.index + 1),
+      // Without an index, the browser appends the tab at the end of the window
+      ...(openAtEnd ? {} : {index: (lastTab.index + 1)}),
       url,
       active: false,
       // Keep the new tab in the same container (contextual identity) as the source tab
