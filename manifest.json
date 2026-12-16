@@ -2,7 +2,7 @@
 
   "manifest_version": 2,
   "name": "Open Links in Tabs",
-  "version": "1.1.5",
+  "version": "1.2.0",
   "author": "André Veríssimo",
   "default_locale": "en",
 
@@ -25,6 +25,7 @@
 
   "permissions": [
     "contextMenus",
+    "cookies",
     "storage"
   ],
 

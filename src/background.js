@@ -158,7 +158,9 @@ async function openTab(url, lastTab) {
       windowId: lastTab.windowId,
       index: (lastTab.index + 1),
       url,
-      active: false
+      active: false,
+      // Keep the new tab in the same container (contextual identity) as the source tab
+      ...(lastTab.cookieStoreId ? {cookieStoreId: lastTab.cookieStoreId} : {})
     });
   } catch (error) {
     debug('failed to open tab', url, error);
