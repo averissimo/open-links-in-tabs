@@ -1,5 +1,5 @@
 const gulp = require('gulp')
-const del = require('del')
+const {deleteSync} = require('del')
 const zip  = require('gulp-zip')
 
 const packageFiles = [
@@ -17,15 +17,15 @@ const manifest = require('./manifest.json')
 const outFile = `open-links-in-tabs-${manifest.version}.zip`
 
 function clean(cb) {
-  del(['dist/' + outFile]);
+  deleteSync(['dist/' + outFile]);
   cb();
 }
 
-function package(cb) {
-  gulp.src(packageFiles, { base: './' })
+function package() {
+  // gulp 5 reads files as utf8 by default, which corrupts binaries (PNGs)
+  return gulp.src(packageFiles, { base: './', encoding: false })
     .pipe(zip(outFile))
     .pipe(gulp.dest('dist'));
-  cb();
 }
 
 function defaultTask(cb) {
